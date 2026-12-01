@@ -8,6 +8,7 @@ import { buildOrderDetailsHTML } from "../utils/emailTemplates.js";
 import { exportPaymentReport } from "../controllers/paymentReportController.js";
 import adminAuth from "../middleware/adminAuth.js";
 import Counter from "../models/Counter.js";
+import { sendPurchaseToMeta } from "../utils/metaCapi.js";
 
 import moment from "moment-timezone";
 import { calculateDeliveryFee } from "./deliveryRoutes.js";
@@ -355,6 +356,7 @@ order.paidAmount = session.amount_total / 100;
 order.paidAt = new Date();
 
 await order.save();
+    sendPurchaseToMeta(order._id).catch(() => {});
 
     log("Order found + updated:", !!order);
     log("Order customer email:", order?.customer?.email);
@@ -702,6 +704,7 @@ router.post("/webhook", express.raw({ type: "application/json" }), async (req, r
       await order.save();
 
       log("✅ Order updated via webhook");
+            sendPurchaseToMeta(order._id).catch(() => {});
 
       // ✅ Customer email
       if (order.customer?.email) {
