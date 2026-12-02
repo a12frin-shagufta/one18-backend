@@ -115,7 +115,7 @@ export async function sendPurchaseToMeta(orderId) {
   }
 
   // Must match what the browser sends as eventID.
-  const eventId = "o18-" + String(order.orderNumber || order._id).replace(/^#/, "");
+  const eventId = String(order.orderNumber || order._id);
 
   const items = Array.isArray(order.items) ? order.items : [];
   const contents = items

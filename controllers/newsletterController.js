@@ -1,7 +1,7 @@
 import Newsletter from "../models/newsletterModel.js";
 import { sendNewsletterToAll } from "../utils/newsletterMailer.js";
 
-
+import { addContactToBrevo } from "../utils/brevoContacts.js";
 
 export const subscribeNewsletter = async (req, res) => {
   try {
@@ -12,6 +12,10 @@ export const subscribeNewsletter = async (req, res) => {
     }
 
     const exists = await Newsletter.findOne({ email });
+
+    // Sync to Brevo either way. Someone already in Mongo may predate this
+    // sync, and Brevo deduplicates, so a repeat signup is harmless.
+    addContactToBrevo(email).catch(() => {});
 
     if (exists) {
       return res.json({ message: "Already subscribed" });
@@ -25,7 +29,6 @@ export const subscribeNewsletter = async (req, res) => {
     res.status(500).json({ message: "Server error" });
   }
 };
-
 
 export const getNewsletterSubscribers = async (req, res) => {
   try {
