@@ -270,7 +270,7 @@ const line_items = [];
       mode: "payment",
       line_items,
       success_url: `${process.env.CLIENT_URL}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${process.env.CLIENT_URL}/checkout`,
+           cancel_url: `${process.env.CLIENT_URL}/checkout?cancelled=1`,
       metadata: {
         orderId: savedOrder._id.toString(),
       },
