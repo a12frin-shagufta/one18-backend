@@ -41,7 +41,7 @@ router.get("/qr/:orderId", async (req, res) => {
 
 const additional =
   "05" + len2(ref) + ref;   // tag 05 = bill reference
-
+ 
 let payload =
   "000201" +                 // payload format
   "010212" +                 // dynamic QR

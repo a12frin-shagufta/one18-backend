@@ -21,9 +21,8 @@ const router = express.Router();
 export const DELIVERY_RULES = {
   minimumOrder: 30,
   standardFee: 8.99,      // was 6.99 — changed 19 Sep 2026
-  freeDeliveryFrom: 80,   // was 60   — changed 19 Sep 2026
+  freeDeliveryFrom: 90,   // was 80 — changed 8 Dec 2026, client raised threshold
 };
-
 /**
  * Single source of truth for what delivery costs.
  * @param {number} subtotal - items subtotal, BEFORE any delivery fee
