@@ -196,7 +196,7 @@ if (req.files && req.files.length > 0) {
     const stockValue = Math.max(0, Number(stock) || 0);
     const update = {
       name: name.trim(),
-      slug: slugify(name, { lower: true, strict: true }),
+      // slug: slugify(name, { lower: true, strict: true }),
       description: description?.trim() || "",
       servingInfo: servingInfo?.trim() || "",
       category,
