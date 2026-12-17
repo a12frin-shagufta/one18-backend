@@ -5,18 +5,18 @@ export function validateSingaporePostal(postalCode) {
     return { valid: false };
   }
 
-  const prefix = postalCode.slice(0, 2);
+  /* The area lookup here was wrong for most of Singapore: 53/54/55 were
+     labelled Tampines when they are Hougang, Punggol and Serangoon, and
+     67/68/69 were labelled Woodlands when they are Bukit Panjang and Choa
+     Chu Kang. A customer with a Hougang postcode was shown "Delivering to
+     Tampines" and messaged to ask what was wrong instead of ordering.
 
-  let area = "Singapore";
-
-  // Optional: basic area mapping
-  if (["52","53","54","55"].includes(prefix)) area = "Tampines";
-  else if (["67","68","69"].includes(prefix)) area = "Woodlands";
-  else if (["18","19"].includes(prefix)) area = "Bugis";
-  else if (["23","24"].includes(prefix)) area = "Orchard";
-
+     The label was cosmetic — delivery always goes to the address the
+     customer enters — so it's removed rather than left half-right. If it
+     comes back, it needs the full official district table, not a handful
+     of guessed prefixes. */
   return {
     valid: true,
-    area,
+    area: "",
   };
 }
